@@ -1,10 +1,20 @@
-name: Hello World
-on: [push]
-jobs:
-  say-hello:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v2
-      - name: Say Hello
-        run: echo "Hello, World!"
+name: Context
+on : push
+jobs: 
+    echo-data:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Echo Hello World
+              run: |
+                echo "Hello, World!${{ github.event.head_commit.message }}"
+                echo "This commit was made by ${{ github.event.head_commit.author.name }}"
+                echo "Commit ID: ${{ github.event.head_commit.id }}"
+                echo "Repository: ${{ github.repository }}"
+                echo "Pushed at: ${{ github.event.head_commit.timestamp }}"
+                echo "Pusher: ${{ github.event.pusher.name }}"
+                echo "Ref: ${{ github.ref }}"
+                echo "Compare URL: ${{ github.event.compare }}"
+            - name: Variable
+              run: |
+                    COMMIT_MSG="${{ vars.*}}"
+                    echo "The commit message is: $COMMIT_MSG"
